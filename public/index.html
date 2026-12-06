@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workflow — Fiches</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- Barre supérieure -->
+  <header id="topbar" class="hidden">
+    <div class="brand">
+      <span class="logo-mark">W</span>
+      <span class="brand-name">Workflow</span>
+      <span class="brand-tag">CIB</span>
+    </div>
+    <div class="topbar-right">
+      <span id="me-chip" class="me-chip"></span>
+      <button id="btn-notifs" class="btn btn-ghost notif-btn" title="Notifications">🔔<span id="notif-badge" class="notif-badge hidden">0</span></button>
+      <button id="btn-profile" class="btn btn-ghost" title="Mon profil">👤 Profil</button>
+      <button id="btn-new-fiche" class="btn btn-primary hidden">＋ Nouvelle fiche</button>
+      <button id="btn-admin" class="btn hidden">🛠 Administration</button>
+      <button id="btn-logout" class="btn btn-ghost">Déconnexion</button>
+    </div>
+    <div id="notif-panel" class="notif-panel hidden">
+      <div class="notif-head">
+        <strong>Notifications</strong>
+        <button id="btn-notif-readall" class="btn btn-sm btn-ghost">Tout marquer comme lu</button>
+      </div>
+      <div id="notif-list" class="notif-list"></div>
+    </div>
+  </header>
+
+  <!-- Vue connexion -->
+  <main id="view-login" class="view-login">
+    <form id="login-form" class="login-card">
+      <span class="logo-mark">W</span>
+      <h1>Workflow</h1>
+      <p class="login-sub">Connectez-vous pour accéder au tableau des fiches.</p>
+      <label>Nom d'utilisateur
+        <input type="text" id="login-username" autocomplete="username" required />
+      </label>
+      <label>Mot de passe
+        <input type="password" id="login-password" autocomplete="current-password" required />
+      </label>
+      <div id="login-error" class="error hidden"></div>
+      <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
+      <div class="login-hint">
+        Démo — admin / admin123 · claire / claire123 (rédactrice) · marc / marc123 (validateur)
+      </div>
+    </form>
+  </main>
+
+  <!-- Vue tableau (Kanban) -->
+  <main id="view-board" class="view-board hidden">
+    <div id="board" class="board"></div>
+  </main>
+
+  <!-- Vue administration -->
+  <main id="view-admin" class="view-admin hidden">
+    <div class="admin-head">
+      <button id="btn-back-board" class="btn btn-ghost">← Retour au tableau</button>
+      <h2>Administration</h2>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="users">Utilisateurs</button>
+      <button class="tab" data-tab="groups">Groupes &amp; habilitations</button>
+      <button class="tab" data-tab="workflow">Définition du workflow</button>
+    </nav>
+    <section id="tab-users" class="tab-panel"></section>
+    <section id="tab-groups" class="tab-panel hidden"></section>
+    <section id="tab-workflow" class="tab-panel hidden"></section>
+  </main>
+
+  <!-- Modale fiche -->
+  <div id="modal-fiche" class="modal-overlay hidden">
+    <div class="modal modal-large">
+      <div class="modal-head">
+        <h2 id="fiche-title">Fiche</h2>
+        <button class="btn btn-ghost modal-close" data-close="modal-fiche">✕</button>
+      </div>
+      <div class="modal-body" id="fiche-body"></div>
+    </div>
+  </div>
+
+  <!-- Modale nouvelle fiche -->
+  <div id="modal-new" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Nouvelle fiche</h2>
+        <button class="btn btn-ghost modal-close" data-close="modal-new">✕</button>
+      </div>
+      <div class="modal-body" id="new-fiche-body"></div>
+    </div>
+  </div>
+
+  <!-- Modale mon profil -->
+  <div id="modal-profile" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>👤 Mon profil</h2>
+        <button class="btn btn-ghost modal-close" data-close="modal-profile">✕</button>
+      </div>
+      <div class="modal-body" id="profile-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/js/10-core.js"></script>
+  <script src="/js/20-auth.js"></script>
+  <script src="/js/30-board.js"></script>
+  <script src="/js/40-fiche.js"></script>
+  <script src="/js/50-admin.js"></script>
+  <script src="/js/60-notifs.js"></script>
+  <script src="/js/70-profile.js"></script>
+  <script src="/js/90-main.js"></script>
+</body>
+</html>

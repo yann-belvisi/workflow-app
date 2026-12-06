@@ -1,0 +1,32 @@
+services:
+  workflow:
+    build: .
+    image: workflow-app:latest
+    container_name: workflow
+    restart: unless-stopped
+    ports:
+      # "<port_hôte>:<port_conteneur>" — 3000 par défaut, surchargeable via HOST_PORT dans .env
+      - "${HOST_PORT:-3000}:3000"
+    environment:
+      PORT: "3000"
+      # Identifiants du compte admin créés au premier démarrage (base vierge ou de démo)
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}   # ⚠ à changer impérativement (voir .env)
+      # "0" = démarrer sans les comptes/fiches de démo (recommandé en production)
+      SEED_DEMO: ${SEED_DEMO:-1}
+      # "1" = cookie de session marqué Secure (à activer derrière HTTPS, ex: Caddy)
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      # Envoi des notifications par e-mail (vide = les mails partent dans /app/data/outbox/)
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_USE_TLS: ${SMTP_USE_TLS:-1}
+      BASE_URL: ${BASE_URL:-http://localhost:3000}
+    volumes:
+      # Persistance de la base JSON hors du conteneur
+      - workflow-data:/app/data
+
+volumes:
+  workflow-data:

@@ -1,0 +1,15 @@
+# Reverse proxy + HTTPS automatique (Let's Encrypt) pour la workflow-app.
+# Remplacez workflow.exemple.com par votre nom de domaine pointant sur le VPS.
+#
+# Lancement (sur le VPS, dans le dossier de l'app) :
+#   docker run -d --name caddy --restart unless-stopped \
+#     --network host \
+#     -v "$PWD/Caddyfile:/etc/caddy/Caddyfile" \
+#     -v caddy-data:/data -v caddy-config:/config \
+#     caddy:2-alpine
+#
+# Puis dans .env : COOKIE_SECURE=1 et re-créez le conteneur de l'app.
+
+workflow.exemple.com {
+    reverse_proxy localhost:3000
+}
