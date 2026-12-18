@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workflow — Fiches (version autonome)</title>
+  <style>
+/* ==========================================================================
+   Charte graphique — inspirée de l'identité CIC CIB
+   Bleu profond Torea Bay #0F228B (primaire), rouge logo CIC #DA291C (accent),
+   teal #007A7A, ardoise #364A55, fond #F4F6FA.
+   ========================================================================== */
+:root {
+  --blue: #0F228B;
+  --blue-dark: #0A1866;
+  --blue-soft: #EEF1FB;
+  --blue-ring: rgba(15, 34, 139, .22);
+  --red: #DA291C;
+  --red-soft: #FDECEA;
+  --teal: #007A7A;
+  --teal-soft: #E4F3F3;
+  --ink: #1B2430;
+  --slate: #364A55;
+  --muted: #6B7A8D;
+  --line: #E3E8F1;
+  --bg: #F4F6FA;
+  --panel: #FFFFFF;
+  --ok: #15803D;
+  --ok-soft: #E7F6EE;
+  --amber: #B45309;
+  --amber-soft: #FCF1E3;
+  --radius: 12px;
+  --shadow-sm: 0 1px 2px rgba(27, 36, 48, .06), 0 2px 8px rgba(27, 36, 48, .05);
+  --shadow-md: 0 4px 10px rgba(27, 36, 48, .08), 0 12px 28px rgba(27, 36, 48, .10);
+  --shadow-lg: 0 18px 50px rgba(10, 24, 102, .28);
+  --font: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.hidden { display: none !important; }
+h1, h2, h3, h4 { color: var(--ink); }
+
+/* ---------- Barre supérieure ---------- */
+#topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  z-index: 20;
+  position: relative;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 700; color: var(--blue); letter-spacing: -.2px; }
+.logo-mark {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--red), #B00F14);
+  color: #fff; font-weight: 800; font-size: 16px;
+  display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 6px rgba(218, 41, 28, .35);
+}
+.brand-name { color: var(--blue); }
+.brand-tag {
+  font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px;
+  background: var(--bg);
+}
+.topbar-right { display: flex; align-items: center; gap: 8px; }
+.me-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--blue-soft); border: 1px solid #DCE3F7;
+  padding: 6px 12px; border-radius: 999px; font-size: 13.5px; color: var(--slate);
+}
+.me-chip .role-badge {
+  background: var(--blue); color: #fff; font-size: 10.5px; font-weight: 700;
+  padding: 2px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: .5px;
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  padding: 8px 14px; border-radius: 9px; cursor: pointer; font-size: 13.5px; font-weight: 500;
+  font-family: var(--font);
+  transition: background .15s, box-shadow .15s, transform .05s, border-color .15s;
+}
+.btn:hover { background: #F6F8FC; border-color: #D3DAE8; }
+.btn:active { transform: translateY(1px); }
+.btn-primary {
+  background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600;
+  box-shadow: 0 2px 6px rgba(15, 34, 139, .25);
+}
+.btn-primary:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+.btn-danger { color: var(--red); border-color: #F3C6C2; background: #fff; }
+.btn-danger:hover { background: var(--red-soft); border-color: #EBAAA5; }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--muted); }
+.btn-ghost:hover { background: var(--bg); color: var(--ink); }
+.btn-block { width: 100%; padding: 11px; font-size: 14.5px; }
+.btn-sm { padding: 4px 10px; font-size: 12px; border-radius: 7px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ---------- Connexion ---------- */
+.view-login {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(218, 41, 28, .25), transparent 60%),
+    radial-gradient(800px 500px at -10% 110%, rgba(0, 122, 122, .30), transparent 55%),
+    linear-gradient(150deg, #0F228B 0%, #1B3BB8 55%, #0A1866 100%);
+}
+.login-card {
+  background: var(--panel); padding: 36px 34px; border-radius: 16px;
+  box-shadow: var(--shadow-lg); width: 380px;
+}
+.login-card .logo-mark { width: 40px; height: 40px; font-size: 21px; border-radius: 10px; margin-bottom: 12px; }
+.login-card h1 { margin: 0 0 4px; font-size: 25px; color: var(--blue); letter-spacing: -.3px; }
+.login-sub { margin: 0 0 22px; color: var(--muted); font-size: 13.5px; }
+.login-card label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 14px; color: var(--slate); }
+.login-card input {
+  display: block; width: 100%; margin-top: 5px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 9px; font-size: 14px; font-family: var(--font);
+}
+.login-card input:focus { outline: 3px solid var(--blue-ring); border-color: var(--blue); }
+.login-hint { margin-top: 14px; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.5; }
+.error { color: var(--red); font-size: 13px; margin-bottom: 10px; }
+
+/* ---------- Tableau Kanban ---------- */
+.view-board { flex: 1; overflow: auto; padding: 20px; }
+.board { display: flex; gap: 16px; align-items: flex-start; min-height: 100%; }
+.column {
+  flex: 1 1 0; min-width: 270px; max-width: 400px;
+  background: #ECF0F7; border: 1px solid var(--line); border-radius: 14px;
+  display: flex; flex-direction: column; max-height: calc(100vh - 112px);
+}
+.column.drag-over { outline: 3px solid var(--blue); outline-offset: -3px; background: var(--blue-soft); }
+.column-head {
+  display: flex; align-items: center; gap: 9px;
+  padding: 12px 14px; background: var(--panel);
+  border-bottom: 1px solid var(--line); border-radius: 14px 14px 0 0;
+  font-weight: 700; font-size: 13.5px; color: var(--slate);
+}
+.column-head::before {
+  content: ""; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--stage, var(--blue)); flex: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--stage, var(--blue)) 18%, transparent);
+}
+.column-count {
+  margin-left: auto; background: var(--blue-soft); color: var(--blue);
+  border-radius: 999px; padding: 1px 10px; font-size: 12px; font-weight: 700;
+}
+.column-body { padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.column-empty { color: var(--muted); font-size: 12.5px; text-align: center; padding: 16px 6px; font-style: italic; }
+
+/* ---------- Cartes fiches (cas d'usage) ---------- */
+.card {
+  background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--stage, var(--blue));
+  border-radius: 11px; padding: 12px 13px;
+  box-shadow: var(--shadow-sm); cursor: grab;
+  transition: transform .12s, box-shadow .12s, border-color .12s;
+}
+.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: #C9D3E6; border-left-color: var(--stage, var(--blue)); }
+.card.dragging { opacity: .55; }
+.card.not-draggable { cursor: pointer; }
+.card-title { font-weight: 650; font-size: 14px; margin-bottom: 7px; color: var(--ink); letter-spacing: -.1px; }
+.card-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.badge {
+  font-size: 10.5px; font-weight: 600; padding: 2.5px 9px; border-radius: 999px;
+  background: #EEF1F6; color: var(--slate); border: 1px solid var(--line);
+}
+.badge-conf {
+  background: var(--red-soft); color: var(--red); border-color: #F5C9C5;
+  text-transform: uppercase; letter-spacing: .6px; font-weight: 800;
+}
+.badge-interest { background: var(--teal-soft); color: var(--teal); border-color: #C4E4E4; }
+.badge.prio-Urgente { background: var(--red-soft); color: var(--red); border-color: #F5C9C5; }
+.badge.prio-Haute { background: var(--amber-soft); color: var(--amber); border-color: #F0D9B5; }
+.badge.prio-Normale { background: var(--blue-soft); color: var(--blue); border-color: #DCE3F7; }
+.badge.prio-Basse { background: var(--ok-soft); color: var(--ok); border-color: #CBE8D6; }
+.card-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted); }
+
+/* ---------- Modales ---------- */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(15, 24, 60, .45);
+  backdrop-filter: blur(2px);
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 4vh 16px; z-index: 50; overflow-y: auto;
+}
+.modal {
+  background: var(--panel); border-radius: 16px; box-shadow: var(--shadow-lg);
+  width: 560px; max-width: 100%; border-top: 4px solid var(--blue);
+}
+.modal-large { width: 880px; }
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; border-bottom: 1px solid var(--line);
+}
+.modal-head h2 { margin: 0; font-size: 17.5px; color: var(--blue); letter-spacing: -.2px; }
+.modal-body { padding: 18px 20px; max-height: 78vh; overflow-y: auto; }
+
+.fiche-stage-line { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.stage-pill {
+  background: var(--blue); color: #fff; padding: 4px 13px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 700; box-shadow: 0 2px 5px rgba(15, 34, 139, .25);
+}
+.fiche-stage-line select { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); font-size: 13px; font-family: var(--font); }
+.fiche-meta { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+.form-grid .full { grid-column: 1 / -1; }
+.field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--slate); margin-bottom: 4px; }
+.field label .req { color: var(--red); }
+.field label .lock { color: var(--muted); font-weight: 400; font-size: 11px; }
+.field input, .field textarea, .field select {
+  width: 100%; padding: 8px 11px; border: 1px solid var(--line);
+  border-radius: 9px; font-size: 13.5px; font-family: var(--font); background: #fff; color: var(--ink);
+}
+.field textarea { min-height: 70px; resize: vertical; }
+.field input:focus, .field textarea:focus, .field select:focus {
+  outline: 3px solid var(--blue-ring); border-color: var(--blue);
+}
+.field input:disabled, .field textarea:disabled, .field select:disabled { background: #F3F5FA; color: #8A97A8; }
+
+.section-title {
+  margin: 22px 0 10px; font-size: 11px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .9px; color: var(--blue);
+  border-bottom: 2px solid var(--blue-soft); padding-bottom: 6px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+}
+
+/* ---------- Intérêts ---------- */
+.interest-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.interest-chip {
+  background: var(--teal-soft); color: var(--teal); border: 1px solid #C4E4E4;
+  padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+}
+
+/* ---------- Tâches & commentaires ---------- */
+.task-item, .comment-item {
+  border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; margin-bottom: 8px;
+  background: #FBFCFE;
+}
+.task-item { display: flex; align-items: center; gap: 10px; }
+.task-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--ok); cursor: pointer; }
+.task-item .task-title { flex: 1; font-size: 13.5px; }
+.task-item .task-title.done { text-decoration: line-through; color: var(--muted); }
+.task-item select, .task-item input[type="date"] {
+  font-size: 12px; padding: 4px 7px; border: 1px solid var(--line); border-radius: 7px; background: #fff; font-family: var(--font);
+}
+.task-item .task-due.overdue { color: var(--red); font-weight: 700; border-color: #F5C9C5; }
+.comment-item .comment-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.comment-item .comment-text { font-size: 13.5px; white-space: pre-wrap; }
+.add-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.add-row input, .add-row select {
+  flex: 1; min-width: 120px; padding: 8px 11px; border: 1px solid var(--line);
+  border-radius: 9px; font-size: 13px; font-family: var(--font);
+}
+.add-row textarea { flex: 1 1 100%; min-height: 60px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 9px; font-size: 13px; font-family: var(--font); }
+
+.history-list { font-size: 12px; color: var(--muted); }
+.history-list li { margin-bottom: 3px; }
+
+/* ---------- Administration ---------- */
+.view-admin { flex: 1; overflow-y: auto; padding: 20px 26px; max-width: 1150px; margin: 0 auto; width: 100%; }
+.admin-head { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; }
+.admin-head h2 { margin: 0; color: var(--blue); }
+.tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--line); margin-bottom: 18px; }
+.tab {
+  border: none; background: none; padding: 10px 16px; font-size: 13.5px; font-weight: 600;
+  color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; font-family: var(--font);
+}
+.tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+.tab-panel h3 { margin-top: 0; color: var(--blue); }
+
+table.admin-table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--line); }
+.admin-table th, .admin-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.admin-table th { background: var(--blue-soft); font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--blue); font-weight: 700; }
+.admin-table select, .admin-table input[type="text"], .admin-table input[type="password"], .admin-table input[type="number"] {
+  padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; width: 100%; font-family: var(--font);
+}
+.admin-table .row-actions { display: flex; gap: 6px; }
+
+.panel-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 15px 17px; margin-bottom: 14px; box-shadow: var(--shadow-sm);
+}
+.panel-card h4 { margin: 0 0 10px; font-size: 14.5px; color: var(--slate); }
+.perm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 7px 14px; }
+.perm-grid label { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+.perm-grid input { width: 16px; height: 16px; accent-color: var(--blue); }
+
+.wf-stage-row, .wf-field-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.wf-stage-row input[type="text"], .wf-field-row input[type="text"], .wf-field-row input[type="number"] {
+  padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; font-family: var(--font);
+}
+.wf-field-row select { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; font-family: var(--font); }
+.wf-next-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.editable-by { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12.5px; }
+.editable-by label { display: flex; gap: 4px; align-items: center; }
+
+/* ---------- Notifications ---------- */
+.notif-btn { position: relative; font-size: 17px; }
+.notif-badge {
+  position: absolute; top: -4px; right: -6px;
+  background: var(--red); color: #fff; font-size: 10.5px; font-weight: 800;
+  min-width: 17px; height: 17px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; padding: 0 4px;
+  box-shadow: 0 0 0 2px #fff;
+}
+.notif-panel {
+  position: absolute; top: 54px; right: 14px; width: 410px; max-width: 92vw;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px; border-top: 3px solid var(--blue);
+  box-shadow: var(--shadow-md); z-index: 60;
+  max-height: 70vh; display: flex; flex-direction: column;
+}
+.notif-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 14px; border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--blue);
+}
+.notif-list { overflow-y: auto; }
+.notif-item { display: flex; gap: 10px; padding: 11px 14px; cursor: pointer; border-bottom: 1px solid var(--line); }
+.notif-item:hover { background: #F6F8FC; }
+.notif-item.unread { background: var(--blue-soft); }
+.notif-icon { font-size: 17px; }
+.notif-body { flex: 1; min-width: 0; }
+.notif-title { font-size: 13px; font-weight: 650; color: var(--ink); }
+.notif-msg { font-size: 12.5px; color: var(--slate); margin-top: 1px; overflow-wrap: anywhere; }
+.notif-date { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; bottom: 22px; right: 22px; z-index: 100;
+  background: var(--slate); color: #fff; padding: 12px 18px; border-radius: 10px;
+  box-shadow: var(--shadow-md); font-size: 13.5px; max-width: 420px;
+  animation: slide-in .18s ease-out;
+}
+.toast.error { background: var(--red); }
+.toast.ok { background: var(--ok); }
+@keyframes slide-in { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- Divers ---------- */
+.muted { color: var(--muted); font-size: 12.5px; }
+.mt-8 { margin-top: 8px; } .mt-16 { margin-top: 16px; }
+.flex { display: flex; gap: 8px; align-items: center; }
+.spread { justify-content: space-between; }
+
+</style>
+</head>
+<body>
+
+  <!-- Barre supérieure -->
+  <header id="topbar" class="hidden">
+    <div class="brand">
+      <span class="logo-mark">W</span>
+      <span class="brand-name">Workflow</span>
+      <span class="brand-tag">CIB</span>
+    </div>
+    <div class="topbar-right">
+      <span id="me-chip" class="me-chip"></span>
+      <button id="btn-notifs" class="btn btn-ghost notif-btn" title="Notifications">🔔<span id="notif-badge" class="notif-badge hidden">0</span></button>
+      <button id="btn-profile" class="btn btn-ghost" title="Mon profil">👤 Profil</button>
+      <button id="btn-new-fiche" class="btn btn-primary hidden">＋ Nouvelle fiche</button>
+      <button id="btn-admin" class="btn hidden">🛠 Administration</button>
+      <button id="btn-logout" class="btn btn-ghost">Déconnexion</button>
+    </div>
+    <div id="notif-panel" class="notif-panel hidden">
+      <div class="notif-head">
+        <strong>Notifications</strong>
+        <button id="btn-notif-readall" class="btn btn-sm btn-ghost">Tout marquer comme lu</button>
+      </div>
+      <div id="notif-list" class="notif-list"></div>
+    </div>
+  </header>
+
+  <!-- Vue connexion -->
+  <main id="view-login" class="view-login">
+    <form id="login-form" class="login-card">
+      <span class="logo-mark">W</span>
+      <h1>Workflow</h1>
+      <p class="login-sub">Connectez-vous pour accéder au tableau des fiches.</p>
+      <label>Nom d'utilisateur
+        <input type="text" id="login-username" autocomplete="username" required />
+      </label>
+      <label>Mot de passe
+        <input type="password" id="login-password" autocomplete="current-password" required />
+      </label>
+      <div id="login-error" class="error hidden"></div>
+      <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
+      <div class="login-hint">
+        Version 100 % locale (localStorage) — démo : admin / admin123 · claire / claire123 · marc / marc123
+      </div>
+    </form>
+  </main>
+
+  <!-- Vue tableau (Kanban) -->
+  <main id="view-board" class="view-board hidden">
+    <div id="board" class="board"></div>
+  </main>
+
+  <!-- Vue administration -->
+  <main id="view-admin" class="view-admin hidden">
+    <div class="admin-head">
+      <button id="btn-back-board" class="btn btn-ghost">← Retour au tableau</button>
+      <h2>Administration</h2>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="users">Utilisateurs</button>
+      <button class="tab" data-tab="groups">Groupes &amp; habilitations</button>
+      <button class="tab" data-tab="workflow">Définition du workflow</button>
+    </nav>
+    <section id="tab-users" class="tab-panel"></section>
+    <section id="tab-groups" class="tab-panel hidden"></section>
+    <section id="tab-workflow" class="tab-panel hidden"></section>
+  </main>
+
+  <!-- Modale fiche -->
+  <div id="modal-fiche" class="modal-overlay hidden">
+    <div class="modal modal-large">
+      <div class="modal-head">
+        <h2 id="fiche-title">Fiche</h2>
+        <button class="btn btn-ghost modal-close" data-close="modal-fiche">✕</button>
+      </div>
+      <div class="modal-body" id="fiche-body"></div>
+    </div>
+  </div>
+
+  <!-- Modale nouvelle fiche -->
+  <div id="modal-new" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Nouvelle fiche</h2>
+        <button class="btn btn-ghost modal-close" data-close="modal-new">✕</button>
+      </div>
+      <div class="modal-body" id="new-fiche-body"></div>
+    </div>
+  </div>
+
+  <!-- Modale mon profil -->
+  <div id="modal-profile" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>👤 Mon profil</h2>
+        <button class="btn btn-ghost modal-close" data-close="modal-profile">✕</button>
+      </div>
+      <div class="modal-body" id="profile-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+/* Données de départ (workflow CAL, groupes, comptes démo) — générées depuis app/seed.py */
+window.__SEED__ = {"workflow":{"stages":[{"id":"s-entree","name":"Entrée","order":0,"next":null},{"id":"s-comite-selection","name":"Comité Sélection","order":1,"next":null},{"id":"s-comite-cal","name":"Comité CAL","order":2,"next":null},{"id":"s-comite-cal-plus","name":"Comité CAL Plus","order":3,"next":null},{"id":"s-comex","name":"Comex","order":4,"next":null},{"id":"s-valid","name":"Validé","order":5,"next":null},{"id":"s-non","name":"Non","order":6,"next":null}],"fields":[{"key":"titre","label":"Nom de la demande du cas d'usage","type":"text","required":true,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":true,"options":[],"default":null,"section":"Identification"},{"key":"idDemande","label":"ID de la demande","type":"text","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":true,"options":[],"default":null,"section":"Identification"},{"key":"idCAL","label":"ID de la CAL (sur 3 caractères)","type":"text","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":"CIB","section":"Identification"},{"key":"confidentiel","label":"Confidentiel","type":"select","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":true,"options":["OUI","NON"],"default":"NON","section":"Identification"},{"key":"codeEquipe","label":"Code interne équipe Transverse","type":"text","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Identification"},{"key":"descriptionBesoin","label":"Description du besoin ou de la problématique (pourquoi ce besoin, en quoi le cas d'usage est pertinent pour le métier, quel est l'objet)","type":"textarea","required":true,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Description du besoin ou de la problématique"},{"key":"referents","label":"Référents","type":"textarea","required":false,"editableBy":[],"showOnCard":false,"options":[],"default":"Référent IA métiers : Yann BELVISI\nRéférent IA CF/OCRF : Stéphane GARCIA / Laurianne LESSALLE\nRéférent MoE : L. THEVENET / S. LECLERCQ / O. NOSETTI","section":"Description du besoin ou de la problématique"},{"key":"processActuel","label":"Process actuel (pas à pas : qui fait quoi, quand, combien de temps à chaque étape)","type":"textarea","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Process actuel"},{"key":"documentsEntree","label":"Documents, fichiers, informations en entrée (typologie de fichiers, taille)","type":"textarea","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Documents, fichiers, informations en entrée"},{"key":"volumesActuels","label":"Volumes et périmètres actuels (opérations, documents, utilisateurs, entités)","type":"textarea","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Documents, fichiers, informations en entrée"},{"key":"attenduCible","label":"Attendu cible (informations restituées, destinataires, format : texte/mail/document, longueur, langue, tableau, résultat de calcul, fichiers vers d'autres applications...)","type":"textarea","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Attendu cible"},{"key":"volumesCibles","label":"Volumes et périmètres cibles (opérations, documents, utilisateurs, entités)","type":"textarea","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Attendu cible"},{"key":"impact","label":"Impact (services/utilisateurs concernés et nombre de personnes impactées)","type":"textarea","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Impact"},{"key":"questionnaireRIA","label":"Résultat du questionnaire RIA","type":"text","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Impact"},{"key":"categorie","label":"Catégorie du cas d'usage","type":"select","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":true,"options":["Automatisation","Analyse de données","Assistant conversationnel","Document intelligent (OCR)","Prédiction","Autre"],"default":"Autre","section":"Impact"},{"key":"planStrategique","label":"Demande stratégique (Plan Stratégique)","type":"select","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":["OUI","NON"],"default":"NON","section":"Impact"},{"key":"impactCompetences","label":"Impact sur les compétences","type":"select","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":["Faible","Moyen","Fort"],"default":"Faible","section":"Impact"},{"key":"levier1","label":"Levier de bénéfice n°1","type":"select","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":["Gain de temps","Réduction des erreurs","Gain de productivité","Amélioration de la qualité","Conformité réglementaire","Expérience utilisateur","Autre"],"default":null,"section":"Objectifs d'amélioration"},{"key":"indicateur1","label":"Indicateur de succès n°1","type":"text","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Objectifs d'amélioration"},{"key":"valeurActuelle1","label":"Valeur de référence actuelle n°1","type":"text","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Objectifs d'amélioration"},{"key":"valeurCible1","label":"Valeur de référence cible n°1","type":"text","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Objectifs d'amélioration"},{"key":"levier2","label":"Levier de bénéfice n°2","type":"select","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":["Gain de temps","Réduction des erreurs","Gain de productivité","Amélioration de la qualité","Conformité réglementaire","Expérience utilisateur","Autre"],"default":null,"section":"Objectifs d'amélioration"},{"key":"indicateur2","label":"Indicateur de succès n°2","type":"text","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Objectifs d'amélioration"},{"key":"valeurActuelle2","label":"Valeur de référence actuelle n°2","type":"text","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Objectifs d'amélioration"},{"key":"valeurCible2","label":"Valeur de référence cible n°2","type":"text","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Objectifs d'amélioration"},{"key":"levier3","label":"Levier de bénéfice n°3","type":"select","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":["Gain de temps","Réduction des erreurs","Gain de productivité","Amélioration de la qualité","Conformité réglementaire","Expérience utilisateur","Autre"],"default":null,"section":"Objectifs d'amélioration"},{"key":"indicateur3","label":"Indicateur de succès n°3","type":"text","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Objectifs d'amélioration"},{"key":"valeurActuelle3","label":"Valeur de référence actuelle n°3","type":"text","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Objectifs d'amélioration"},{"key":"valeurCible3","label":"Valeur de référence cible n°3","type":"text","required":false,"editableBy":["Correspondant","Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Objectifs d'amélioration"},{"key":"typologieProjet","label":"Typologie de projet","type":"select","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":["Assistant IA","Automatisation (RPA)","Analyse de données","Portail / application","Intégration de données","Autre"],"default":null,"section":"Approche technique : analyse CAL"},{"key":"commentaireSolution","label":"Commentaire sur la solution","type":"textarea","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Approche technique : analyse CAL"},{"key":"nbCombinaisons","label":"Combinaison d'assistants/solutions — nombre de combinaisons","type":"number","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Approche technique : analyse CAL"},{"key":"tailleProjet","label":"Taille globale du projet (tee-shirt : jours/homme)","type":"select","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":["XS","S","M","L","XL","XXL"],"default":null,"section":"Approche technique : analyse CAL"},{"key":"impactMOE","label":"Impact MoE","type":"select","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":["Faible","Moyen","Fort"],"default":null,"section":"Approche technique : analyse CAL"},{"key":"participationMetier","label":"Participation du métier/MoA au développement","type":"select","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":["Faible","Moyen","Fort"],"default":null,"section":"Approche technique : analyse CAL"},{"key":"gainsQualitatifs","label":"Gains qualitatifs estimés","type":"textarea","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Approche technique : analyse CAL"},{"key":"gainsQuantitatifs","label":"Gains quantitatifs estimés","type":"textarea","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Approche technique : analyse CAL"},{"key":"solutionEtagere","label":"Solution sur étagère","type":"select","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":["OUI","NON"],"default":null,"section":"Approche technique : analyse CAL"},{"key":"potentielDemultiplication","label":"Potentiel de démultiplication","type":"select","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":["Faible","Moyen","Fort"],"default":null,"section":"Approche technique : analyse CAL"},{"key":"coutExploitation","label":"Estimation du coût d'exploitation / coût de RUN","type":"select","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":["< 5 k€/an","5-20 k€/an","20-50 k€/an","> 50 k€/an"],"default":null,"section":"Approche technique : analyse CAL"},{"key":"equipeDomaineCF","label":"Équipe/Domaine CF/OCRF concernée","type":"text","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Approche technique : analyse CAL"},{"key":"niveauROI","label":"Estimation ROI par la CAL (niveau de ROI)","type":"select","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":["< 1 an","1-2 ans","2-3 ans","> 3 ans","Non calculable"],"default":null,"section":"Approche technique : analyse CAL"},{"key":"avisROI","label":"Avis ROI de la CAL (motivation)","type":"textarea","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Approche technique : analyse CAL"},{"key":"avisTechniqueMOE","label":"1er avis technique MOE — facteurs de complexité et de faisabilité","type":"textarea","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Approche technique : analyse CAL"},{"key":"capaciteEngagementMOE","label":"Capacité d'engagement MOE (point de vue MoE/MoA, contraintes de disponibilité)","type":"textarea","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Approche technique : analyse CAL"},{"key":"vuParMOE","label":"Vu par — PersoID MOE réviseur","type":"text","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Approche technique : analyse CAL"},{"key":"equipeDomaineMOE","label":"Équipe/Domaine MOE réviseur","type":"text","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Approche technique : analyse CAL"},{"key":"avisTechniqueCFOCRF","label":"1er avis technique CF/OCRF — facteurs de complexité et de faisabilité","type":"textarea","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Approche technique : analyse CAL"},{"key":"capaciteEngagementCFOCRF","label":"Capacité d'engagement CF/OCRF (point de vue MoE/MoA, contraintes de disponibilité)","type":"textarea","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Approche technique : analyse CAL"},{"key":"vuParCFOCRF","label":"Vu par — PersoID CF/OCRF réviseur","type":"text","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Approche technique : analyse CAL"},{"key":"equipeDomaineCFOCRF","label":"Équipe/Domaine CF/OCRF réviseur","type":"text","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Approche technique : analyse CAL"},{"key":"avisTechniqueMetier","label":"1er avis technique Métier — facteurs de complexité et de faisabilité","type":"textarea","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Approche technique : analyse CAL"},{"key":"capaciteEngagementMetier","label":"Capacité d'engagement Métier (point de vue MoE/MoA, contraintes de disponibilité)","type":"textarea","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Approche technique : analyse CAL"},{"key":"vuParMetier","label":"Vu par — PersoID Métier réviseur","type":"text","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Approche technique : analyse CAL"},{"key":"equipeDomaineMetier","label":"Équipe/Domaine Métier réviseur","type":"text","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Approche technique : analyse CAL"},{"key":"avisCAL","label":"Avis de la CAL (résumé du « pitch » du cas d'usage servant à l'entité et au Comité de priorisation)","type":"textarea","required":false,"editableBy":["Référent","Sponsor","Comité Sélection"],"showOnCard":false,"options":[],"default":null,"section":"Approche technique : analyse CAL"}]},"groups":[{"id":"g-admin","name":"admin","label":"Admin","permissions":{"canCreateFiche":true,"canChangeStatus":true,"canManageTasks":true,"canComment":true,"canDeleteFiche":true,"canManageUsers":true,"canEditWorkflow":true,"admin":true}},{"id":"g-correspondant","name":"Correspondant","label":"Correspondant","permissions":{"admin":false,"canCreateFiche":true,"canChangeStatus":false,"canManageTasks":true,"canComment":true,"canDeleteFiche":false,"canManageUsers":false,"canEditWorkflow":false}},{"id":"g-referent","name":"Référent","label":"Référent","permissions":{"admin":false,"canCreateFiche":true,"canChangeStatus":true,"canManageTasks":true,"canComment":true,"canDeleteFiche":false,"canManageUsers":false,"canEditWorkflow":false}},{"id":"g-sponsor","name":"Sponsor","label":"Sponsor","permissions":{"admin":false,"canCreateFiche":true,"canChangeStatus":true,"canManageTasks":true,"canComment":true,"canDeleteFiche":false,"canManageUsers":false,"canEditWorkflow":false}},{"id":"g-comite","name":"Comité Sélection","label":"Comité Sélection","permissions":{"admin":false,"canCreateFiche":true,"canChangeStatus":true,"canManageTasks":true,"canComment":true,"canDeleteFiche":false,"canManageUsers":false,"canEditWorkflow":false}}],"allPerms":["canCreateFiche","canChangeStatus","canManageTasks","canComment","canDeleteFiche","canManageUsers","canEditWorkflow"],"demoUsers":[{"id":"u-admin","username":"admin","password":"admin123","displayName":"Administrateur","groupId":"g-admin"},{"id":"u-claire","username":"claire","password":"claire123","displayName":"Claire Martin","groupId":"g-correspondant"},{"id":"u-marc","username":"marc","password":"marc123","displayName":"Marc Dubois","groupId":"g-comite"}]};
+
+/* ============================================================================
+ * Couche "API locale" — remplace le serveur Python + SQLite.
+ * Toute la persistance se fait dans localStorage (une seule page HTML).
+ * Les routes, les codes d'erreur et les règles de droits reproduisent
+ * fidèlement le backend (app/api.py + app/models.py).
+ * Note : le hash de mot de passe est simplifié (démo 100 % locale, hors ligne).
+ * ==========================================================================*/
+"use strict";
+
+const LS_DB = "workflowApp.v1.db";
+const LS_SESS = "workflowApp.v1.session";
+let DB = null;
+
+class ApiErr extends Error {
+  constructor(status, message) { super(message); this.status = status; }
+}
+
+function nowIso() { return new Date().toISOString(); }
+function newId(prefix) {
+  return prefix + "-" + Math.random().toString(16).slice(2, 10) + Date.now().toString(16).slice(-4);
+}
+/* hash salé simplifié (cyrb53 x2) — suffisant pour une démo locale mono-fichier */
+function randHex(n) {
+  let s = "";
+  for (let i = 0; i < n; i++) s += Math.floor(Math.random() * 256).toString(16).padStart(2, "0");
+  return s;
+}
+function cyrb53(str, seed = 0) {
+  let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+}
+function hashPassword(password, salt) {
+  salt = salt || randHex(16);
+  return salt + "$" + cyrb53(salt + "::" + password, 1) + cyrb53(password + "::" + salt, 2);
+}
+function verifyPassword(password, stored) {
+  const [salt, digest] = String(stored || "").split("$");
+  if (!salt || !digest) return false;
+  return hashPassword(password, salt) === stored;
+}
+
+function defaultNotifs() { return { comment: true, task_assigned: true, status_change: true, email: false }; }
+
+function seedDB() {
+  const s = window.__SEED__;
+  DB = {
+    groups: JSON.parse(JSON.stringify(s.groups)),
+    workflow: JSON.parse(JSON.stringify(s.workflow)),
+    users: s.demoUsers.map((u) => ({
+      id: u.id, username: u.username, displayName: u.displayName, groupId: u.groupId,
+      passwordHash: hashPassword(u.password),
+      email: u.username + "@example.com",
+      notifications: defaultNotifs(),
+      createdAt: nowIso(),
+    })),
+    fiches: [], tasks: [], comments: [], notifications: [], sessions: {},
+  };
+  saveDB();
+}
+function loadDB() {
+  const raw = localStorage.getItem(LS_DB);
+  if (raw) { DB = JSON.parse(raw); return; }
+  seedDB();
+}
+function saveDB() { localStorage.setItem(LS_DB, JSON.stringify(DB)); }
+
+/* ------------------------------- modèles ---------------------------------- */
+const findGroup = (id) => DB.groups.find((g) => g.id === id) || null;
+const findUser = (id) => DB.users.find((u) => u.id === id) || null;
+
+function publicUser(u) {
+  const g = findGroup(u.groupId);
+  return {
+    id: u.id, username: u.username, displayName: u.displayName, groupId: u.groupId,
+    groupName: g ? g.name : null, groupLabel: g ? g.label : null, createdAt: u.createdAt,
+    email: u.email || null, notifications: u.notifications || defaultNotifs(),
+  };
+}
+const hasPerm = (user, perm) => {
+  const g = findGroup(user.groupId);
+  return !!(g && (g.permissions.admin || g.permissions[perm]));
+};
+const groupName = (user) => { const g = findGroup(user.groupId); return g ? g.name : null; };
+function userCanEditField(user, field) {
+  if (hasPerm(user, "admin")) return true;
+  const eb = field.editableBy || [];
+  return eb.includes("*") || eb.includes(groupName(user));
+}
+const requireUser = (u) => { if (!u) throw new ApiErr(401, "Authentification requise"); return u; };
+function requirePerm(u, perm, label) {
+  requireUser(u);
+  if (!hasPerm(u, perm)) throw new ApiErr(403, `Habilitation insuffisante : « ${label} » est réservé aux groupes autorisés.`);
+  return u;
+}
+const fieldMap = () => Object.fromEntries(DB.workflow.fields.map((f) => [f.key, f]));
+const stageMap = () => Object.fromEntries(DB.workflow.stages.map((s) => [s.id, s]));
+
+function coerceValue(field, value) {
+  const t = field.type || "text";
+  if (value === null || value === undefined) return null;
+  if (t === "number") {
+    const n = Number(value);
+    if (Number.isNaN(n)) throw new ApiErr(400, `Le champ « ${field.label} » doit être un nombre.`);
+    return n;
+  }
+  if (t === "checkbox") return !!value;
+  if (t === "select") {
+    if (value === "" ) return null;
+    const opts = field.options || [];
+    if (opts.length && !opts.includes(String(value)))
+      throw new ApiErr(400, `Valeur invalide pour « ${field.label} ».`);
+    return String(value);
+  }
+  return String(value);
+}
+
+function addHistory(fiche, user, action, extra = {}) {
+  (fiche.history = fiche.history || []).push({ at: nowIso(), by: user.id, action, ...extra });
+}
+function ficheCounts() {
+  const c = {};
+  for (const t of DB.tasks) {
+    const e = (c[t.ficheId] = c[t.ficheId] || { tasks: 0, tasksDone: 0, comments: 0 });
+    e.tasks++; if (t.status === "done") e.tasksDone++;
+  }
+  for (const cm of DB.comments) {
+    const e = (c[cm.ficheId] = c[cm.ficheId] || { tasks: 0, tasksDone: 0, comments: 0 });
+    e.comments++;
+  }
+  return c;
+}
+function publicFiche(f) {
+  const counts = ficheCounts()[f.id] || { tasks: 0, tasksDone: 0, comments: 0 };
+  const creator = findUser(f.createdBy);
+  const owner = findUser(f.ownerId);
+  const interests = f.interests || [];
+  return {
+    ...f, counts,
+    createdByName: creator ? creator.displayName : "?",
+    ownerName: owner ? owner.displayName : (creator ? creator.displayName : "?"),
+    interestCount: interests.length,
+    interestNames: interests.map((id) => findUser(id)).filter(Boolean).map((u) => ({ id: u.id, name: u.displayName })),
+  };
+}
+function publicTask(t) {
+  const a = findUser(t.assignedTo), c = findUser(t.createdBy);
+  return { ...t, assignedToName: a ? a.displayName : null, createdByName: c ? c.displayName : "?" };
+}
+function publicComment(c) {
+  const a = findUser(c.authorId), g = a && findGroup(a.groupId);
+  return { ...c, authorName: a ? a.displayName : "?", authorGroup: g ? g.label : "" };
+}
+function workflowPublic() {
+  return {
+    stages: [...DB.workflow.stages].sort((a, b) => (a.order || 0) - (b.order || 0)),
+    fields: DB.workflow.fields,
+  };
+}
+
+/* --------------------------- notifications (UI uniquement) ----------------- */
+const NOTIF_TYPES = ["comment", "task_assigned", "status_change"];
+function ficheStakeholders(fiche) {
+  const set = new Set([fiche.createdBy, fiche.ownerId].filter(Boolean));
+  for (const t of DB.tasks) if (t.ficheId === fiche.id && t.assignedTo) set.add(t.assignedTo);
+  for (const c of DB.comments) if (c.ficheId === fiche.id) set.add(c.authorId);
+  for (const uid of fiche.interests || []) set.add(uid);
+  return [...set];
+}
+function queueNotifications(recipients, type, fiche, title, message, actorId) {
+  for (const uid of recipients) {
+    if (uid === actorId) continue;
+    const u = findUser(uid);
+    if (!u) continue;
+    const prefs = u.notifications || defaultNotifs();
+    if (prefs[type] === false) continue;
+    DB.notifications.push({
+      id: newId("n"), userId: uid, type, title, message,
+      ficheId: fiche.id, read: false, createdAt: nowIso(),
+    });
+  }
+}
+
+/* ------------------------------- session ----------------------------------- */
+function currentUser() {
+  const token = localStorage.getItem(LS_SESS);
+  if (!token || !DB.sessions[token]) return null;
+  return findUser(DB.sessions[token].userId);
+}
+function createSession(userId) {
+  const token = randHex(32);
+  DB.sessions[token] = { userId, createdAt: nowIso() };
+  saveDB();
+  localStorage.setItem(LS_SESS, token);
+  return token;
+}
+function dropSession() {
+  const token = localStorage.getItem(LS_SESS);
+  if (token && DB.sessions[token]) { delete DB.sessions[token]; saveDB(); }
+  localStorage.removeItem(LS_SESS);
+}
+
+/* ------------------------------ handlers ----------------------------------- */
+const getFiche = (id) => { const f = DB.fiches.find((x) => x.id === id); if (!f) throw new ApiErr(404, "Fiche introuvable."); return f; };
+const getTask = (id) => { const t = DB.tasks.find((x) => x.id === id); if (!t) throw new ApiErr(404, "Tâche introuvable."); return t; };
+
+function reassignOrphanFiches() {
+  const ids = new Set(DB.workflow.stages.map((s) => s.id));
+  const stages = [...DB.workflow.stages].sort((a, b) => (a.order || 0) - (b.order || 0));
+  const fallback = stages[0] && stages[0].id;
+  for (const f of DB.fiches) {
+    if (!ids.has(f.stageId) && fallback) {
+      const old = f.stageId;
+      f.stageId = fallback;
+      f.updatedAt = nowIso();
+      addHistory(f, { id: null }, "move", { frm: old, to: fallback, note: "étape supprimée du workflow" });
+    }
+  }
+}
+
+function hLogin(body) {
+  const username = (body.username || "").trim().toLowerCase();
+  const u = DB.users.find((x) => x.username === username);
+  if (!u || !verifyPassword(body.password || "", u.passwordHash)) throw new ApiErr(401, "Identifiants invalides.");
+  createSession(u.id);
+  const g = findGroup(u.groupId);
+  return { user: publicUser(u), group: g, permissions: g.permissions, workflow: workflowPublic(), users: DB.users.map(publicUser) };
+}
+function hMe(user) {
+  requireUser(user);
+  const g = findGroup(user.groupId);
+  return { user: publicUser(user), group: g, permissions: g.permissions, workflow: workflowPublic(), users: DB.users.map(publicUser) };
+}
+function hProfile(body, user) {
+  requireUser(user);
+  if ("username" in body) {
+    const nu = (body.username || "").trim().toLowerCase();
+    if (!/^[a-z0-9_.-]{3,32}$/.test(nu)) throw new ApiErr(400, "Nom d'utilisateur invalide (3-32 car. : lettres, chiffres, _ . -).");
+    if (DB.users.some((x) => x.username === nu && x.id !== user.id)) throw new ApiErr(409, "Ce nom d'utilisateur est déjà pris.");
+    user.username = nu;
+  }
+  if ("email" in body) {
+    const em = (body.email || "").trim();
+    if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) throw new ApiErr(400, "Adresse e-mail invalide.");
+    user.email = em || null;
+  }
+  if ("notifications" in body) {
+    const prefs = user.notifications = user.notifications || defaultNotifs();
+    for (const k of [...NOTIF_TYPES, "email"]) if (k in (body.notifications || {})) prefs[k] = !!body.notifications[k];
+  }
+  saveDB();
+  return { user: publicUser(user) };
+}
+function hNotifs(user) {
+  requireUser(user);
+  const ns = DB.notifications.filter((n) => n.userId === user.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  return { notifications: ns.slice(0, 200), unread: ns.filter((n) => !n.read).length };
+}
+function hNotifsRead(body, user) {
+  requireUser(user);
+  const nid = (body || {}).id;
+  for (const n of DB.notifications) if (n.userId === user.id && (nid == null || n.id === nid)) n.read = true;
+  saveDB();
+  return { ok: true };
+}
+function hListFiches(user) { requireUser(user); return { fiches: DB.fiches.map(publicFiche) }; }
+function hCreateFiche(body, user) {
+  requirePerm(user, "canCreateFiche", "Créer une fiche");
+  const fields = fieldMap();
+  const values = {};
+  const forbidden = [];
+  for (const [k, v] of Object.entries(body.values || {})) {
+    const f = fields[k];
+    if (!f) throw new ApiErr(400, `Champ inconnu : « ${k} ».`);
+    if (!userCanEditField(user, f)) forbidden.push(f.label);
+    else values[k] = coerceValue(f, v);
+  }
+  if (forbidden.length) throw new ApiErr(403, "Vous ne pouvez pas renseigner : " + forbidden.join(", ") + ".");
+  for (const f of DB.workflow.fields) {
+    if (f.required && !values[f.key]) throw new ApiErr(400, `Le champ « ${f.label} » est obligatoire.`);
+    if (!(f.key in values) && f.default != null) values[f.key] = f.default;
+  }
+  const stages = [...DB.workflow.stages].sort((a, b) => (a.order || 0) - (b.order || 0));
+  if (!stages.length) throw new ApiErr(400, "Aucun étape n'est définie dans le workflow.");
+  let ownerId = user.id;
+  if (body.ownerId) {
+    if (body.ownerId !== user.id && !hasPerm(user, "admin")) throw new ApiErr(403, "Seul l'admin peut attribuer une fiche à un autre utilisateur à la création.");
+    if (!findUser(body.ownerId)) throw new ApiErr(400, "Propriétaire inconnu.");
+    ownerId = body.ownerId;
+  }
+  const fiche = { id: newId("f"), stageId: stages[0].id, values, createdBy: user.id, ownerId, createdAt: nowIso(), updatedAt: nowIso(), history: [], interests: [] };
+  addHistory(fiche, user, "create", { to: fiche.stageId });
+  DB.fiches.push(fiche);
+  saveDB();
+  return { fiche: publicFiche(fiche) };
+}
+function hGetFiche(id, user) {
+  requireUser(user);
+  const f = getFiche(id);
+  const tasks = DB.tasks.filter((t) => t.ficheId === id).map(publicTask).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  const comments = DB.comments.filter((c) => c.ficheId === id).map(publicComment).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  return { fiche: publicFiche(f), tasks, comments };
+}
+function hUpdateFiche(id, body, user) {
+  requireUser(user);
+  const fiche = getFiche(id);
+  const fields = fieldMap();
+  const forbidden = [], updates = {};
+  for (const [k, v] of Object.entries(body.values || {})) {
+    const f = fields[k];
+    if (!f) throw new ApiErr(400, `Champ inconnu : « ${k} ».`);
+    if (!userCanEditField(user, f)) forbidden.push(f.label);
+    else updates[k] = coerceValue(f, v);
+  }
+  if (forbidden.length) throw new ApiErr(403, "Modification non autorisée de : " + forbidden.join(", ") + ".");
+  let ownerChange = null;
+  if ("ownerId" in body) {
+    if (!(hasPerm(user, "admin") || fiche.ownerId === user.id)) throw new ApiErr(403, "Seul l'admin ou le propriétaire actuel peut transférer la fiche.");
+    const no = body.ownerId || null;
+    if (no && !findUser(no)) throw new ApiErr(400, "Propriétaire inconnu.");
+    ownerChange = no || fiche.createdBy;
+    if (ownerChange === fiche.ownerId) ownerChange = null;
+  }
+  if (!Object.keys(updates).length && ownerChange === null) throw new ApiErr(400, "Aucun champ à mettre à jour.");
+  if (Object.keys(updates).length) {
+    Object.assign(fiche.values, updates);
+    addHistory(fiche, user, "update", { fields: Object.keys(updates) });
+  }
+  if (ownerChange !== null) {
+    const old = fiche.ownerId;
+    fiche.ownerId = ownerChange;
+    addHistory(fiche, user, "owner", { frm: old, to: ownerChange });
+  }
+  fiche.updatedAt = nowIso();
+  saveDB();
+  return { fiche: publicFiche(fiche) };
+}
+function hMoveFiche(id, body, user) {
+  requirePerm(user, "canChangeStatus", "Changer le statut de la fiche");
+  const fiche = getFiche(id);
+  const target = body.stageId;
+  const stages = stageMap();
+  if (!(target in stages)) throw new ApiErr(400, "Étape inconnue.");
+  if (target === fiche.stageId) return { fiche: publicFiche(fiche) };
+  const current = stages[fiche.stageId];
+  const allowed = current ? current.next : null; // next null = toutes transitions
+  if (allowed !== null && allowed !== undefined && !allowed.includes(target))
+    throw new ApiErr(403, `Transition « ${current.name} → ${stages[target].name} » non autorisée par le workflow.`);
+  const old = fiche.stageId;
+  fiche.stageId = target;
+  fiche.updatedAt = nowIso();
+  addHistory(fiche, user, "move", { frm: old, to: target });
+  const titre = fiche.values.titre || "(sans titre)";
+  queueNotifications(ficheStakeholders(fiche), "status_change", fiche,
+    `Changement de statut : « ${titre} »`,
+    `${user.displayName} a déplacé « ${titre} » de « ${(stages[old] || {}).name || old} » vers « ${stages[target].name} »`,
+    user.id);
+  saveDB();
+  return { fiche: publicFiche(fiche) };
+}
+function hInterest(id, body, user) {
+  requireUser(user);
+  const fiche = getFiche(id);
+  const interested = !!(body || {}).interested;
+  const lst = fiche.interests = fiche.interests || [];
+  if (interested && !lst.includes(user.id)) { lst.push(user.id); addHistory(fiche, user, "interest"); }
+  else if (!interested && lst.includes(user.id)) { lst.splice(lst.indexOf(user.id), 1); addHistory(fiche, user, "uninterest"); }
+  fiche.updatedAt = nowIso();
+  saveDB();
+  return { fiche: publicFiche(fiche) };
+}
+function hDeleteFiche(id, user) {
+  requirePerm(user, "canDeleteFiche", "Supprimer une fiche");
+  const f = getFiche(id);
+  DB.fiches = DB.fiches.filter((x) => x.id !== f.id);
+  DB.tasks = DB.tasks.filter((t) => t.ficheId !== f.id);
+  DB.comments = DB.comments.filter((c) => c.ficheId !== f.id);
+  saveDB();
+  return { ok: true };
+}
+function hCreateTask(fid, body, user) {
+  requirePerm(user, "canManageTasks", "Gérer les tâches");
+  const fiche = getFiche(fid);
+  const title = (body.title || "").trim();
+  if (!title) throw new ApiErr(400, "Le titre de la tâche est obligatoire.");
+  const assigned = body.assignedTo;
+  if (assigned && !findUser(assigned)) throw new ApiErr(400, "Utilisateur assigné inconnu.");
+  const task = { id: newId("t"), ficheId: fiche.id, title, assignedTo: assigned || null, status: "todo", dueDate: body.dueDate || null, createdBy: user.id, createdAt: nowIso() };
+  DB.tasks.push(task);
+  fiche.updatedAt = nowIso();
+  if (assigned && assigned !== user.id) {
+    const titre = fiche.values.titre || "(sans titre)";
+    queueNotifications([assigned], "task_assigned", fiche, `Nouvelle tâche sur « ${titre} »`, `${user.displayName} vous a assigné la tâche « ${title} » sur la fiche « ${titre} »`, user.id);
+  }
+  saveDB();
+  return { task: publicTask(task) };
+}
+function hUpdateTask(id, body, user) {
+  requireUser(user);
+  const task = getTask(id);
+  const all = hasPerm(user, "canManageTasks");
+  const isAssignee = task.assignedTo === user.id;
+  if (!(all || isAssignee)) throw new ApiErr(403, "Vous ne pouvez pas modifier cette tâche.");
+  if (!all && Object.keys(body).some((k) => k !== "status")) throw new ApiErr(403, "En tant qu'assigné, vous ne pouvez modifier que le statut de la tâche.");
+  const oldAssignee = task.assignedTo;
+  if (all) {
+    if ("title" in body) task.title = String(body.title).trim() || task.title;
+    if ("assignedTo" in body) {
+      if (body.assignedTo && !findUser(body.assignedTo)) throw new ApiErr(400, "Utilisateur assigné inconnu.");
+      task.assignedTo = body.assignedTo || null;
+    }
+    if ("dueDate" in body) task.dueDate = body.dueDate || null;
+  }
+  if ("status" in body) {
