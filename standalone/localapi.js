@@ -10,6 +10,12 @@
 const LS_DB = "workflowApp.v1.db";
 const LS_SESS = "workflowApp.v1.session";
 let DB = null;
+/* localStorage peut être indisponible (file:// selon navigateur) : on sécurise */
+const store = {
+  get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* mode sans stockage */ } },
+  del: (k) => { try { localStorage.removeItem(k); } catch (e) { /* idem */ } },
+};
 
 class ApiErr extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -64,12 +70,40 @@ function seedDB() {
   };
   saveDB();
 }
-function loadDB() {
-  const raw = localStorage.getItem(LS_DB);
-  if (raw) { DB = JSON.parse(raw); return; }
+let dbReady = false;
+function normalizeDB() {
+  DB.users = DB.users || [];
+  for (const u of DB.users) {
+    if (!u.passwordHash && u.seedPassword) { u.passwordHash = hashPassword(u.seedPassword); delete u.seedPassword; }
+    u.notifications = u.notifications || defaultNotifs();
+  }
+  DB.fiches = DB.fiches || [];
+  DB.tasks = DB.tasks || [];
+  DB.comments = DB.comments || [];
+  DB.notifications = DB.notifications || [];
+  DB.sessions = DB.sessions || {};
+}
+async function loadDB() {
+  if (dbReady) return;
+  dbReady = true;
+  // 1) le fichier data.json à côté de la page (quand servie en http/https)
+  if (location.protocol.startsWith("http") && typeof fetch === "function") {
+    try {
+      const res = await fetch("data.json", { cache: "no-store" });
+      if (res.ok) { DB = JSON.parse(await res.text()); normalizeDB(); saveDB(); return; }
+    } catch (e) { /* repli localStorage */ }
+  }
+  // 2) cache localStorage (mode file:// ou fichier absent)
+  const raw = store.get(LS_DB);
+  if (raw) { DB = JSON.parse(raw); normalizeDB(); return; }
+  // 3) données de départ
   seedDB();
 }
-function saveDB() { localStorage.setItem(LS_DB, JSON.stringify(DB)); }
+function saveDB() {
+  store.set(LS_DB, JSON.stringify(DB));
+  // si un fichier JSON est ouvert (standalone/jsonfile.js), on y réécrit aussi
+  if (typeof window.__jsonFileWrite === "function") window.__jsonFileWrite();
+}
 
 /* ------------------------------- modèles ---------------------------------- */
 const findGroup = (id) => DB.groups.find((g) => g.id === id) || null;
@@ -189,7 +223,7 @@ function queueNotifications(recipients, type, fiche, title, message, actorId) {
 
 /* ------------------------------- session ----------------------------------- */
 function currentUser() {
-  const token = localStorage.getItem(LS_SESS);
+  const token = store.get(LS_SESS);
   if (!token || !DB.sessions[token]) return null;
   return findUser(DB.sessions[token].userId);
 }
@@ -197,13 +231,13 @@ function createSession(userId) {
   const token = randHex(32);
   DB.sessions[token] = { userId, createdAt: nowIso() };
   saveDB();
-  localStorage.setItem(LS_SESS, token);
+  store.set(LS_SESS, token);
   return token;
 }
 function dropSession() {
-  const token = localStorage.getItem(LS_SESS);
+  const token = store.get(LS_SESS);
   if (token && DB.sessions[token]) { delete DB.sessions[token]; saveDB(); }
-  localStorage.removeItem(LS_SESS);
+  store.del(LS_SESS);
 }
 
 /* ------------------------------ handlers ----------------------------------- */
@@ -588,7 +622,7 @@ function hPutWorkflow(body, user) {
 
 /* ------------------------------ dispatch ----------------------------------- */
 async function localApi(path, { method = "GET", body } = {}) {
-  loadDB();
+  await loadDB();
   const user = currentUser();
   const m = (re) => { const r = path.match(re); return r && r[1]; };
   let out;

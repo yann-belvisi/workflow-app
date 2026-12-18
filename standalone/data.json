@@ -1,0 +1,1124 @@
+{
+ "groups": [
+  {
+   "id": "g-admin",
+   "name": "admin",
+   "label": "Admin",
+   "permissions": {
+    "canCreateFiche": true,
+    "canChangeStatus": true,
+    "canManageTasks": true,
+    "canComment": true,
+    "canDeleteFiche": true,
+    "canManageUsers": true,
+    "canEditWorkflow": true,
+    "admin": true
+   }
+  },
+  {
+   "id": "g-correspondant",
+   "name": "Correspondant",
+   "label": "Correspondant",
+   "permissions": {
+    "admin": false,
+    "canCreateFiche": true,
+    "canChangeStatus": false,
+    "canManageTasks": true,
+    "canComment": true,
+    "canDeleteFiche": false,
+    "canManageUsers": false,
+    "canEditWorkflow": false
+   }
+  },
+  {
+   "id": "g-referent",
+   "name": "Référent",
+   "label": "Référent",
+   "permissions": {
+    "admin": false,
+    "canCreateFiche": true,
+    "canChangeStatus": true,
+    "canManageTasks": true,
+    "canComment": true,
+    "canDeleteFiche": false,
+    "canManageUsers": false,
+    "canEditWorkflow": false
+   }
+  },
+  {
+   "id": "g-sponsor",
+   "name": "Sponsor",
+   "label": "Sponsor",
+   "permissions": {
+    "admin": false,
+    "canCreateFiche": true,
+    "canChangeStatus": true,
+    "canManageTasks": true,
+    "canComment": true,
+    "canDeleteFiche": false,
+    "canManageUsers": false,
+    "canEditWorkflow": false
+   }
+  },
+  {
+   "id": "g-comite",
+   "name": "Comité Sélection",
+   "label": "Comité Sélection",
+   "permissions": {
+    "admin": false,
+    "canCreateFiche": true,
+    "canChangeStatus": true,
+    "canManageTasks": true,
+    "canComment": true,
+    "canDeleteFiche": false,
+    "canManageUsers": false,
+    "canEditWorkflow": false
+   }
+  }
+ ],
+ "workflow": {
+  "stages": [
+   {
+    "id": "s-entree",
+    "name": "Entrée",
+    "order": 0,
+    "next": null
+   },
+   {
+    "id": "s-comite-selection",
+    "name": "Comité Sélection",
+    "order": 1,
+    "next": null
+   },
+   {
+    "id": "s-comite-cal",
+    "name": "Comité CAL",
+    "order": 2,
+    "next": null
+   },
+   {
+    "id": "s-comite-cal-plus",
+    "name": "Comité CAL Plus",
+    "order": 3,
+    "next": null
+   },
+   {
+    "id": "s-comex",
+    "name": "Comex",
+    "order": 4,
+    "next": null
+   },
+   {
+    "id": "s-valid",
+    "name": "Validé",
+    "order": 5,
+    "next": null
+   },
+   {
+    "id": "s-non",
+    "name": "Non",
+    "order": 6,
+    "next": null
+   }
+  ],
+  "fields": [
+   {
+    "key": "titre",
+    "label": "Nom de la demande du cas d'usage",
+    "type": "text",
+    "required": true,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": true,
+    "options": [],
+    "default": null,
+    "section": "Identification"
+   },
+   {
+    "key": "idDemande",
+    "label": "ID de la demande",
+    "type": "text",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": true,
+    "options": [],
+    "default": null,
+    "section": "Identification"
+   },
+   {
+    "key": "idCAL",
+    "label": "ID de la CAL (sur 3 caractères)",
+    "type": "text",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": "CIB",
+    "section": "Identification"
+   },
+   {
+    "key": "confidentiel",
+    "label": "Confidentiel",
+    "type": "select",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": true,
+    "options": [
+     "OUI",
+     "NON"
+    ],
+    "default": "NON",
+    "section": "Identification"
+   },
+   {
+    "key": "codeEquipe",
+    "label": "Code interne équipe Transverse",
+    "type": "text",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Identification"
+   },
+   {
+    "key": "descriptionBesoin",
+    "label": "Description du besoin ou de la problématique (pourquoi ce besoin, en quoi le cas d'usage est pertinent pour le métier, quel est l'objet)",
+    "type": "textarea",
+    "required": true,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Description du besoin ou de la problématique"
+   },
+   {
+    "key": "referents",
+    "label": "Référents",
+    "type": "textarea",
+    "required": false,
+    "editableBy": [],
+    "showOnCard": false,
+    "options": [],
+    "default": "Référent IA métiers : Yann BELVISI\nRéférent IA CF/OCRF : Stéphane GARCIA / Laurianne LESSALLE\nRéférent MoE : L. THEVENET / S. LECLERCQ / O. NOSETTI",
+    "section": "Description du besoin ou de la problématique"
+   },
+   {
+    "key": "processActuel",
+    "label": "Process actuel (pas à pas : qui fait quoi, quand, combien de temps à chaque étape)",
+    "type": "textarea",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Process actuel"
+   },
+   {
+    "key": "documentsEntree",
+    "label": "Documents, fichiers, informations en entrée (typologie de fichiers, taille)",
+    "type": "textarea",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Documents, fichiers, informations en entrée"
+   },
+   {
+    "key": "volumesActuels",
+    "label": "Volumes et périmètres actuels (opérations, documents, utilisateurs, entités)",
+    "type": "textarea",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Documents, fichiers, informations en entrée"
+   },
+   {
+    "key": "attenduCible",
+    "label": "Attendu cible (informations restituées, destinataires, format : texte/mail/document, longueur, langue, tableau, résultat de calcul, fichiers vers d'autres applications...)",
+    "type": "textarea",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Attendu cible"
+   },
+   {
+    "key": "volumesCibles",
+    "label": "Volumes et périmètres cibles (opérations, documents, utilisateurs, entités)",
+    "type": "textarea",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Attendu cible"
+   },
+   {
+    "key": "impact",
+    "label": "Impact (services/utilisateurs concernés et nombre de personnes impactées)",
+    "type": "textarea",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Impact"
+   },
+   {
+    "key": "questionnaireRIA",
+    "label": "Résultat du questionnaire RIA",
+    "type": "text",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Impact"
+   },
+   {
+    "key": "categorie",
+    "label": "Catégorie du cas d'usage",
+    "type": "select",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": true,
+    "options": [
+     "Automatisation",
+     "Analyse de données",
+     "Assistant conversationnel",
+     "Document intelligent (OCR)",
+     "Prédiction",
+     "Autre"
+    ],
+    "default": "Autre",
+    "section": "Impact"
+   },
+   {
+    "key": "planStrategique",
+    "label": "Demande stratégique (Plan Stratégique)",
+    "type": "select",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [
+     "OUI",
+     "NON"
+    ],
+    "default": "NON",
+    "section": "Impact"
+   },
+   {
+    "key": "impactCompetences",
+    "label": "Impact sur les compétences",
+    "type": "select",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [
+     "Faible",
+     "Moyen",
+     "Fort"
+    ],
+    "default": "Faible",
+    "section": "Impact"
+   },
+   {
+    "key": "levier1",
+    "label": "Levier de bénéfice n°1",
+    "type": "select",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [
+     "Gain de temps",
+     "Réduction des erreurs",
+     "Gain de productivité",
+     "Amélioration de la qualité",
+     "Conformité réglementaire",
+     "Expérience utilisateur",
+     "Autre"
+    ],
+    "default": null,
+    "section": "Objectifs d'amélioration"
+   },
+   {
+    "key": "indicateur1",
+    "label": "Indicateur de succès n°1",
+    "type": "text",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Objectifs d'amélioration"
+   },
+   {
+    "key": "valeurActuelle1",
+    "label": "Valeur de référence actuelle n°1",
+    "type": "text",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Objectifs d'amélioration"
+   },
+   {
+    "key": "valeurCible1",
+    "label": "Valeur de référence cible n°1",
+    "type": "text",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Objectifs d'amélioration"
+   },
+   {
+    "key": "levier2",
+    "label": "Levier de bénéfice n°2",
+    "type": "select",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [
+     "Gain de temps",
+     "Réduction des erreurs",
+     "Gain de productivité",
+     "Amélioration de la qualité",
+     "Conformité réglementaire",
+     "Expérience utilisateur",
+     "Autre"
+    ],
+    "default": null,
+    "section": "Objectifs d'amélioration"
+   },
+   {
+    "key": "indicateur2",
+    "label": "Indicateur de succès n°2",
+    "type": "text",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Objectifs d'amélioration"
+   },
+   {
+    "key": "valeurActuelle2",
+    "label": "Valeur de référence actuelle n°2",
+    "type": "text",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Objectifs d'amélioration"
+   },
+   {
+    "key": "valeurCible2",
+    "label": "Valeur de référence cible n°2",
+    "type": "text",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Objectifs d'amélioration"
+   },
+   {
+    "key": "levier3",
+    "label": "Levier de bénéfice n°3",
+    "type": "select",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [
+     "Gain de temps",
+     "Réduction des erreurs",
+     "Gain de productivité",
+     "Amélioration de la qualité",
+     "Conformité réglementaire",
+     "Expérience utilisateur",
+     "Autre"
+    ],
+    "default": null,
+    "section": "Objectifs d'amélioration"
+   },
+   {
+    "key": "indicateur3",
+    "label": "Indicateur de succès n°3",
+    "type": "text",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Objectifs d'amélioration"
+   },
+   {
+    "key": "valeurActuelle3",
+    "label": "Valeur de référence actuelle n°3",
+    "type": "text",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Objectifs d'amélioration"
+   },
+   {
+    "key": "valeurCible3",
+    "label": "Valeur de référence cible n°3",
+    "type": "text",
+    "required": false,
+    "editableBy": [
+     "Correspondant",
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Objectifs d'amélioration"
+   },
+   {
+    "key": "typologieProjet",
+    "label": "Typologie de projet",
+    "type": "select",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [
+     "Assistant IA",
+     "Automatisation (RPA)",
+     "Analyse de données",
+     "Portail / application",
+     "Intégration de données",
+     "Autre"
+    ],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "commentaireSolution",
+    "label": "Commentaire sur la solution",
+    "type": "textarea",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "nbCombinaisons",
+    "label": "Combinaison d'assistants/solutions — nombre de combinaisons",
+    "type": "number",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "tailleProjet",
+    "label": "Taille globale du projet (tee-shirt : jours/homme)",
+    "type": "select",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XL",
+     "XXL"
+    ],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "impactMOE",
+    "label": "Impact MoE",
+    "type": "select",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [
+     "Faible",
+     "Moyen",
+     "Fort"
+    ],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "participationMetier",
+    "label": "Participation du métier/MoA au développement",
+    "type": "select",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [
+     "Faible",
+     "Moyen",
+     "Fort"
+    ],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "gainsQualitatifs",
+    "label": "Gains qualitatifs estimés",
+    "type": "textarea",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "gainsQuantitatifs",
+    "label": "Gains quantitatifs estimés",
+    "type": "textarea",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "solutionEtagere",
+    "label": "Solution sur étagère",
+    "type": "select",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [
+     "OUI",
+     "NON"
+    ],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "potentielDemultiplication",
+    "label": "Potentiel de démultiplication",
+    "type": "select",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [
+     "Faible",
+     "Moyen",
+     "Fort"
+    ],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "coutExploitation",
+    "label": "Estimation du coût d'exploitation / coût de RUN",
+    "type": "select",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [
+     "< 5 k€/an",
+     "5-20 k€/an",
+     "20-50 k€/an",
+     "> 50 k€/an"
+    ],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "equipeDomaineCF",
+    "label": "Équipe/Domaine CF/OCRF concernée",
+    "type": "text",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "niveauROI",
+    "label": "Estimation ROI par la CAL (niveau de ROI)",
+    "type": "select",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [
+     "< 1 an",
+     "1-2 ans",
+     "2-3 ans",
+     "> 3 ans",
+     "Non calculable"
+    ],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "avisROI",
+    "label": "Avis ROI de la CAL (motivation)",
+    "type": "textarea",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "avisTechniqueMOE",
+    "label": "1er avis technique MOE — facteurs de complexité et de faisabilité",
+    "type": "textarea",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "capaciteEngagementMOE",
+    "label": "Capacité d'engagement MOE (point de vue MoE/MoA, contraintes de disponibilité)",
+    "type": "textarea",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "vuParMOE",
+    "label": "Vu par — PersoID MOE réviseur",
+    "type": "text",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "equipeDomaineMOE",
+    "label": "Équipe/Domaine MOE réviseur",
+    "type": "text",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "avisTechniqueCFOCRF",
+    "label": "1er avis technique CF/OCRF — facteurs de complexité et de faisabilité",
+    "type": "textarea",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "capaciteEngagementCFOCRF",
+    "label": "Capacité d'engagement CF/OCRF (point de vue MoE/MoA, contraintes de disponibilité)",
+    "type": "textarea",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "vuParCFOCRF",
+    "label": "Vu par — PersoID CF/OCRF réviseur",
+    "type": "text",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "equipeDomaineCFOCRF",
+    "label": "Équipe/Domaine CF/OCRF réviseur",
+    "type": "text",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "avisTechniqueMetier",
+    "label": "1er avis technique Métier — facteurs de complexité et de faisabilité",
+    "type": "textarea",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "capaciteEngagementMetier",
+    "label": "Capacité d'engagement Métier (point de vue MoE/MoA, contraintes de disponibilité)",
+    "type": "textarea",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "vuParMetier",
+    "label": "Vu par — PersoID Métier réviseur",
+    "type": "text",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "equipeDomaineMetier",
+    "label": "Équipe/Domaine Métier réviseur",
+    "type": "text",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   },
+   {
+    "key": "avisCAL",
+    "label": "Avis de la CAL (résumé du « pitch » du cas d'usage servant à l'entité et au Comité de priorisation)",
+    "type": "textarea",
+    "required": false,
+    "editableBy": [
+     "Référent",
+     "Sponsor",
+     "Comité Sélection"
+    ],
+    "showOnCard": false,
+    "options": [],
+    "default": null,
+    "section": "Approche technique : analyse CAL"
+   }
+  ]
+ },
+ "users": [
+  {
+   "id": "u-admin",
+   "username": "admin",
+   "displayName": "Administrateur",
+   "groupId": "g-admin",
+   "seedPassword": "admin123",
+   "email": "admin@example.com",
+   "notifications": {
+    "comment": true,
+    "task_assigned": true,
+    "status_change": true,
+    "email": false
+   },
+   "createdAt": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "id": "u-claire",
+   "username": "claire",
+   "displayName": "Claire Martin",
+   "groupId": "g-correspondant",
+   "seedPassword": "claire123",
+   "email": "claire@example.com",
+   "notifications": {
+    "comment": true,
+    "task_assigned": true,
+    "status_change": true,
+    "email": false
+   },
+   "createdAt": "2026-01-01T00:00:00+00:00"
+  },
+  {
+   "id": "u-marc",
+   "username": "marc",
+   "displayName": "Marc Dubois",
+   "groupId": "g-comite",
+   "seedPassword": "marc123",
+   "email": "marc@example.com",
+   "notifications": {
+    "comment": true,
+    "task_assigned": true,
+    "status_change": true,
+    "email": false
+   },
+   "createdAt": "2026-01-01T00:00:00+00:00"
+  }
+ ],
+ "fiches": [],
+ "tasks": [],
+ "comments": [],
+ "notifications": [],
+ "sessions": {}
+}

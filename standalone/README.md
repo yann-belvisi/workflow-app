@@ -1,14 +1,29 @@
-# Version autonome — une seule page HTML
+# Version autonome — une page HTML + un fichier JSON
 
-`index.html` est l'application **complète en un seul fichier** : aucune installation,
-aucun serveur, aucun Docker. Il suffit d'ouvrir le fichier dans un navigateur
-(double-clic, ou `file://`… ou hébergé n'importe où, même sur un simple serveur statique).
+Deux fichiers suffisent : **`index.html`** (l'application complète, HTML+CSS+JS inline)
+et **`data.json`** (la base de données, placée à côté de la page).
+Aucune installation, aucun serveur, aucun Docker.
+
+## Utilisation
+
+- **Mode simple** : servir le dossier par un mini serveur statique, ex.
+  `python3 -m http.server 8000` dans `standalone/`, puis ouvrir
+  **http://localhost:8000/index.html** → la page charge automatiquement `data.json`.
+- **Mode double-clic** (`file://`) : la page fonctionne aussi, avec un repli sur le
+  `localStorage` du navigateur ; utiliser alors les boutons **📂 Ouvrir JSON** /
+  **⬇ Exporter** de la barre du haut pour échanger le fichier `data.json`.
+- **Écriture directe dans le fichier** : sur Chrome/Edge, le bouton **💾 data.json**
+  ("Enregistrer sous…") ouvre le fichier en écriture : chaque modification est alors
+  aussitôt réécrite dans `data.json` sur le disque. Sur les autres navigateurs,
+  utiliser **⬇ Exporter** (télécharge `data.json`) pour sauvegarder.
 
 ## Fonctionnement
 
-- **Persistance** : `localStorage` du navigateur (clé `workflowApp.v1.db`).
-  Les données restent sur le poste ; pour repartir à zéro, vider le localStorage
-  du site ou supprimer la clé via les outils de développement (F12 → Application).
+- **Source de données** : le fichier **`data.json`** (structure : `users`, `groups`,
+  `workflow`, `fiches`, `tasks`, `comments`, `notifications`, `sessions`).
+  Au chargement, la page lit ce fichier s'il est accessible ; sinon elle repart du
+  `localStorage`, et à défaut des données de démo. Un `data.json` est fourni avec
+  l'application (comptes de démo uniquement, aucune fiche).
 - **Comptes de démo** (créés au premier lancement) :
   `admin / admin123` (groupe admin), `claire / claire123` (Correspondant),
   `marc / marc123` (Comité Sélection).
@@ -25,8 +40,10 @@ aucun serveur, aucun Docker. Il suffit d'ouvrir le fichier dans un navigateur
 
 ## Fichiers sources
 
-- `index.html` — le fichier unique généré (ne pas éditer à la main).
-- `localapi.js` — couche qui remplace l'API serveur (mêmes routes/règles, en localStorage).
-- `../assemble_standalone.py` — script qui régénère `index.html` à partir de
-  `public/` + `localapi.js` + `../standalone_seed.json` :
+- `index.html` — la page générée (ne pas éditer à la main).
+- `data.json` — la base de données JSON (fournie avec les comptes de démo).
+- `localapi.js` — couche qui remplace l'API serveur (mêmes routes/règles, persistance JSON).
+- `jsonfile.js` — gestion du fichier `data.json` (ouvrir/enregistrer/exporter).
+- `../assemble_standalone.py` — script qui régénère `index.html` **et** `data.json` à
+  partir de `public/` + `localapi.js` + `jsonfile.js` + `../standalone_seed.json` :
   `python3 assemble_standalone.py`

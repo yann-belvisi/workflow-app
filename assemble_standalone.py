@@ -19,6 +19,7 @@ html = (PUB / "index.html").read_text(encoding="utf-8")
 css = (PUB / "style.css").read_text(encoding="utf-8")
 seed = (ROOT / "standalone_seed.json").read_text(encoding="utf-8")
 localapi = (ROOT / "standalone" / "localapi.js").read_text(encoding="utf-8")
+jsonfile = (ROOT / "standalone" / "jsonfile.js").read_text(encoding="utf-8")
 
 JS_ORDER = ["10-core.js", "20-auth.js", "30-board.js", "40-fiche.js",
             "50-admin.js", "60-notifs.js", "70-profile.js", "90-main.js"]
@@ -40,8 +41,26 @@ script = (
     "/* Données de départ (workflow CAL, groupes, comptes démo) — générées depuis app/seed.py */\n"
     f"window.__SEED__ = {seed};\n\n"
     + localapi + "\n\n"
-    + front
+    + front + "\n\n"
+    + "/* ===== module jsonfile (fichier data.json externe) ===== */\n" + jsonfile
 )
+
+# fichier data.json initial, placé à côté de index.html (source de données de la page)
+seed_data = json.loads(seed)
+data_json = {
+    "groups": seed_data["groups"],
+    "workflow": seed_data["workflow"],
+    "users": [
+        {"id": u["id"], "username": u["username"], "displayName": u["displayName"], "groupId": u["groupId"],
+         "seedPassword": u["password"], "email": u["username"] + "@example.com",
+         "notifications": {"comment": True, "task_assigned": True, "status_change": True, "email": False},
+         "createdAt": "2026-01-01T00:00:00+00:00"}
+        for u in seed_data["demoUsers"]
+    ],
+    "fiches": [], "tasks": [], "comments": [], "notifications": [], "sessions": {},
+}
+(ROOT / "standalone" / "data.json").write_text(
+    json.dumps(data_json, ensure_ascii=False, indent=1), encoding="utf-8")
 
 # inline CSS
 html = html.replace('<link rel="stylesheet" href="/style.css" />',
