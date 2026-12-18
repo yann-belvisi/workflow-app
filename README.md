@@ -12,8 +12,9 @@ python3 server.py
 
 Puis ouvrir **http://localhost:3000** dans le navigateur.
 
-Les données sont persistées dans une base **SQLite** : `data/app.db` (créée automatiquement au premier
-lancement ; une ancienne base `data/db.json` est importée automatiquement puis renommée `db.json.imported-*`).
+Les données sont persistées dans un **fichier JSON** : `data/db.json` (source de vérité, créé automatiquement
+au premier lancement ; écriture atomique — fichier temporaire puis renommage). Une éventuelle ancienne base
+SQLite `data/app.db` est importée une seule fois puis renommée `app.db.imported-*`.
 
 ## Comptes de démonstration
 
@@ -91,7 +92,7 @@ workflow-app/
 │   ├── config.py      # chemins, port, constantes (cookie, TTL, limites)
 │   ├── state.py       # état global en mémoire (DB) + verrou + horloge
 │   ├── errors.py      # ApiError (statut HTTP + message)
-│   ├── database.py    # persistance SQLite (schéma, sauvegarde, chargement, migration db.json)
+│   ├── database.py    # persistance JSON (data/db.json) : sauvegarde atomique, chargement, migrations
 │   ├── security.py    # hash scrypt des mots de passe, sessions (cookie HttpOnly)
 │   ├── models.py      # accès données + règles de droits (groupes, champs, fiches, tâches…)
 │   ├── seed.py        # données de démo + workflow CAL par défaut + groupes officiels
@@ -110,7 +111,7 @@ workflow-app/
 │       ├── 60-notifs.js   # panneau de notifications
 │       ├── 70-profile.js  # profil utilisateur (nom, e-mail, préférences de notifications)
 │       └── 90-main.js     # démarrage
-├── data/app.db        # base SQLite (générée au 1er lancement ; importe un ancien db.json si présent)
+├── data/db.json       # base de données JSON (source de vérité, générée au 1er lancement)
 └── README.md
 ```
 
@@ -201,12 +202,12 @@ L'application est alors servie sur **https://workflow.exemple.com** (le port 300
 cd /opt/workflow-app
 docker compose logs -f workflow     # logs en direct
 docker compose ps                   # état + healthcheck
-./backup.sh                         # sauvegarde de la base SQLite (app.db) vers ./backups/
+./backup.sh                         # sauvegarde du fichier JSON (data/db.json) vers ./backups/
 # cron nightly :  0 3 * * * /opt/workflow-app/backup.sh
 # mise à jour du code : rsync/git pull puis ./deploy.sh (rebuild + recreate)
 # restauration : copier une sauvegarde dans le volume :
 #   docker compose stop workflow
-#   docker cp backups/app-YYYYMMDD_HHMM.db workflow:/app/data/app.db
+#   docker cp backups/app-YYYYMMDD_HHMM.json workflow:/app/data/db.json
 #   docker compose up -d
 ```
 

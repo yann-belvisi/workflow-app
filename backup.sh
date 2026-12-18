@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sauvegarde de la base SQLite (volume Docker 'workflow-data') vers ./backups/
+# Sauvegarde de la base JSON (volume Docker 'workflow-data') vers ./backups/
 # Usage (sur le VPS) :  ./backup.sh        (cron conseillé : 0 3 * * * /opt/workflow-app/backup.sh)
 set -euo pipefail
 
@@ -7,12 +7,11 @@ cd "$(dirname "$0")"
 mkdir -p backups
 STAMP=$(date +%Y%m%d_%H%M%S)
 
-# Sauvegarde propre via l'API backup de SQLite (pas de copie à chaud du fichier)
-docker compose exec -T workflow python3 -c \
-  "import sqlite3; s=sqlite3.connect('/app/data/app.db'); d=sqlite3.connect('/app/data/_backup.db'); s.backup(d); d.close(); s.close()"
-docker cp "workflow:/app/data/_backup.db" "backups/app-${STAMP}.db"
-docker compose exec -T workflow rm -f /app/data/_backup.db
+# Le fichier data/db.json est écrit de façon atomique (tmp + renommage) :
+# une simple copie est donc sûre et cohérente.
+docker cp "workflow:/app/data/db.json" "backups/app-${STAMP}.json"
 
-echo "✔ Sauvegarde écrite : backups/app-${STAMP}.db ($(wc -c < "backups/app-${STAMP}.db") octets)"
+echo "✔ Sauvegarde écrite : backups/app-${STAMP}.json ($(wc -c < "backups/app-${STAMP}.json") octets)"
+
 # Garder uniquement les 30 dernières sauvegardes
-ls -1t backups/app-*.db 2>/dev/null | tail -n +31 | xargs -r rm --
+ls -1t backups/app-*.json 2>/dev/null | tail -n +31 | xargs -r rm --
